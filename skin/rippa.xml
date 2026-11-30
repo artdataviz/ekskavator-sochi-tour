@@ -126,7 +126,7 @@
 	<layer name="ui_right" keep="true" type="container" align="righttop" x="12" y="12" zorder="5"
 	       flowchildren="h" childflowspacing="8">
 
-		<layer name="ui_contact" style="ui_pill" visible="false" flowchildren="h" childmargin="8 14 8 12" childflowspacing="6" cursor="pointer"
+		<layer name="ui_contact" style="ui_pill" bgcapture="true" visible="false" flowchildren="h" childmargin="8 14 8 12" childflowspacing="6" cursor="pointer"
 		       onover="tween(bgalpha,1.0,0.1);" onout="tween(bgalpha,0.9,0.1);"
 		       onclick="openurl(get(distributor.contact_url), _self);">
 			<layer url="icons/phone.svg" width="20" height="20" enabled="false" />

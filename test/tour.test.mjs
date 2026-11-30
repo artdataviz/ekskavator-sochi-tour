@@ -91,7 +91,7 @@ test('nothing else opens a web page; the contact button calls the phone', () => 
   assert.match(read('skin/icons/phone.svg'), /<svg/);
   assert.match(rippa, /openurl\(get\(scene\[get\(xml\.scene\)\]\.page\), _top\)/);
   // a container without bgcapture ignores clicks
-  assert.match(rippa, /<layer name="ui_page" [^>]*bgcapture="true"/);
+  for (const b of ['ui_page', 'ui_contact']) assert.match(rippa, new RegExp(`<layer name="${b}" [^>]*bgcapture="true"`), b);
   // the landing around a separate tour has the phone
   assert.match(solo, /<distributor contact_url=""/);
 });
