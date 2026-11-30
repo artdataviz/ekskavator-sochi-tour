@@ -78,17 +78,22 @@ test('each model links to its own landing page, other scenes have no page', () =
   }
 });
 
-test('nothing else opens a web page; the contact button is off', () => {
+test('nothing else opens a web page; the contact button calls the phone', () => {
   const all = tour + models + solo + rippa + i18n;
   const urls = [...all.matchAll(/https?:\/\/[^"\s]*/g)].map(([u]) => u);
   assert.deepEqual(urls, MODELS.map((m) => `https://ekskavator-sochi.ru/${m}/`));
   assert.doesNotMatch(all, /product_spot|open_catalog|catalog/);
   assert.equal(all.match(/openurl\(/g)?.length, 2);
-  assert.match(rippa, /openurl\(get\(distributor\.contact_url\)/);
+  assert.match(rippa, /openurl\(get\(distributor\.contact_url\), _self\)/);
+  assert.match(tour, /<distributor contact_url="tel:\+79180028650"/);
+  assert.equal(i18n.match(/contact="\+7 918 002-86-50"/g)?.length, 3);
+  assert.match(rippa, /icons\/phone\.svg/);
+  assert.match(read('skin/icons/phone.svg'), /<svg/);
   assert.match(rippa, /openurl\(get\(scene\[get\(xml\.scene\)\]\.page\), _top\)/);
   // a container without bgcapture ignores clicks
   assert.match(rippa, /<layer name="ui_page" [^>]*bgcapture="true"/);
-  for (const f of [tour, solo]) assert.match(f, /<distributor contact_url=""/);
+  // the landing around a separate tour has the phone
+  assert.match(solo, /<distributor contact_url=""/);
 });
 
 test('each model has a separate page with only that model', () => {

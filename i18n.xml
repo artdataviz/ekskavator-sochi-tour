@@ -13,7 +13,7 @@
 
 	<languages name="ru" displayname="RU"
 		tour_title="Завод Rippa — виртуальный тур"
-		contact="Связаться"
+		contact="+7 918 002-86-50"
 		part_showroom="Выставочный зал"
 		part_production="Производство"
 		part_models="Модели"
@@ -79,7 +79,7 @@
 
 	<languages name="en" displayname="EN"
 		tour_title="Rippa Factory — Virtual Tour"
-		contact="Contact"
+		contact="+7 918 002-86-50"
 		part_showroom="Showroom"
 		part_production="Production"
 		part_models="Models"
@@ -145,7 +145,7 @@
 
 	<languages name="zh" displayname="中文"
 		tour_title="立派工厂 · 全景参观"
-		contact="联系我们"
+		contact="+7 918 002-86-50"
 		part_showroom="展厅"
 		part_production="生产区"
 		part_models="机型"

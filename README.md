@@ -13,7 +13,7 @@ URL parameters: `lang=ru|en|zh` (default `ru`), `startscene=<scene name>` (main 
 
 | What | Where |
 |---|---|
-| Contact button (hidden while empty) | `tour.xml`, `<distributor contact_url="">` |
+| Contact button (hidden while empty) | `tour.xml`, `<distributor contact_url="">`; its text is `contact` in `i18n.xml` |
 | Parts and their first scenes | `tour.xml`, `<part>`; each scene has `part="..."` |
 | Texts, scene titles, photo captions | `i18n.xml` |
 | Model scenes, their landing pages and photo points | `models.xml`; photos in `photos/<scene>_<photo>.jpg` |
