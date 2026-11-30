@@ -5,7 +5,9 @@
 		- languages: set_lang(ru|en|zh), tables in ../i18n.xml
 		- skin buttons: Material Symbols Rounded sprite (vtourskin_material.png)
 		- nav_spot: scene link with an always-visible label
-		- top-left: logo + part switch; top-right: contact (hidden while its url is empty) + language switch
+		- photo_spot: photo in a popup (../photos/<scene>_<photo>.jpg), label and caption from i18n photo_<photo>
+		- ui_page: button to the landing page of the scene (<scene page="...">), hidden when there is none
+		- top-left: logo + part switch + page button; top-right: contact (hidden while its url is empty) + language switch
 		Parts and the contact url live in ../tour.xml (<part>, <distributor>).
 	-->
 
@@ -39,23 +41,39 @@
 	       onloaded="spot_label_add();"
 	       />
 
+	<!-- photo: blue disc with a camera, label = photo caption; layers are not drawn in VR, so no popup there -->
+	<style name="photo_spot" url="hs_photo.svg" scale="0.36" edge="center" distorted="false" zorder="2"
+	       photo=""
+	       onover="tween(scale,0.42,0.15);"
+	       onout="tween(scale,0.36,0.15);"
+	       onclick="if(!webvr.isenabled, photo_open(get(photo)); );"
+	       onloaded="spot_label_add();"
+	       />
+
 	<style name="spot_label" type="text" edge="top" oy="32" distorted="false" enabled="false" zorder="1"
 	       bgcolor="0x0F5FC2" bgalpha="0.9" bgroundedge="4" padding="3 8"
 	       css="color:#FFFFFF; font-family:Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size:13px; text-align:center;"
 	       />
 
 	<action name="spot_label_add" scope="local">
-		addhotspot(auto, lbl);
-		lbl.loadstyle(spot_label);
-		copy(lbl.ath, caller.ath);
-		copy(lbl.atv, caller.atv);
-		copy(lbl.labelof, caller.name);
-		spot_label_text(get(lbl.name));
+		<!-- phones: photo points sit close together, their labels would cover each other's discs -->
+		if(!caller.photo OR stagewidth GE 560,
+			addhotspot(auto, lbl);
+			lbl.loadstyle(spot_label);
+			copy(lbl.ath, caller.ath);
+			copy(lbl.atv, caller.atv);
+			copy(lbl.labelof, caller.name);
+			spot_label_text(get(lbl.name));
+		);
 	</action>
 
 	<action name="spot_label_text" scope="local" args="lblname">
 		copy(src, hotspot[get(lblname)].labelof);
-		copy(hotspot[get(lblname)].text, scene[get(hotspot[get(src)].linkedscene)].title);
+		if(hotspot[get(src)].photo,
+			calc(hotspot[get(lblname)].text, translate('photo_' + hotspot[get(src)].photo));
+		  ,
+			copy(hotspot[get(lblname)].text, scene[get(hotspot[get(src)].linkedscene)].title);
+		);
 	</action>
 
 	<!-- ============ interface ============ -->
@@ -92,6 +110,16 @@
 		                  );
 		                  ui_part_mark();"
 		       />
+
+		<!-- landing page of the model; _top leaves the landing's iframe -->
+		<layer name="ui_page" type="container" visible="false" flowchildren="h" childmargin="8 10 8 14" childflowspacing="6" cursor="pointer"
+		       bgcapture="true" bgcolor="0xFFFFFF" bgalpha="0.95" bgroundedge="18" bgshadow="0 4 10 0x000000 0.3"
+		       onover="tween(bgalpha,1.0,0.1);" onout="tween(bgalpha,0.95,0.1);"
+		       onclick="openurl(get(scene[get(xml.scene)].page), _top);">
+			<layer name="ui_page_txt" type="text" bg="false" enabled="false"
+			       css="color:#0F5FC2; font-family:Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size:14px; font-weight:bold;" />
+			<layer url="icons/arrow_forward.svg" width="20" height="20" enabled="false" />
+		</layer>
 	</layer>
 
 	<!-- top-right: contact, language switch -->
@@ -120,14 +148,80 @@
 		       />
 	</layer>
 
+	<!-- photo popup: click anywhere or Esc closes it -->
+	<layer name="ui_photo" keep="true" type="container" align="lefttop" width="100%" height="100%" zorder="100"
+	       bgcolor="0x000000" bgalpha="0.8" bgcapture="true" visible="false" cursor="pointer"
+	       onclick="photo_close();">
+		<layer name="ui_photo_img" align="center" y="-20" enabled="false" onloaded="photo_fit();" />
+		<layer name="ui_photo_txt" style="ui_text" align="bottom" y="18" width="90%"
+		       css="color:#FFFFFF; font-family:Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size:14px; line-height:20px; text-align:center;" />
+		<layer name="ui_photo_close" style="ui_text" align="righttop" x="16" y="8" text="×"
+		       css="color:#FFFFFF; font-family:Arial, sans-serif; font-size:40px;" />
+	</layer>
+
 	<events name="rippa_events" keep="true"
-	        onnewscene="part_follow();"
-	        onresize="ui_onresize();"
+	        onnewscene="part_follow(); page_update(); model_view(); photo_close();"
+	        onresize="ui_onresize(); model_view(); photo_fit();"
+	        onkeydown="if(keycode == 27, photo_close(); );"
 	        />
 
 	<!-- phones: icon-only contact button -->
 	<action name="ui_onresize">
 		set(layer[ui_contact_txt].visible, calc(stagewidth GE 560));
+	</action>
+
+	<!-- ============ landing page button ============ -->
+
+	<action name="page_update" scope="local">
+		copy(s, scene[get(xml.scene)]);
+		if(s.page,
+			calc(layer[ui_page_txt].text, s.model + ': ' + translate('model_page'));
+			set(layer[ui_page].visible, true);
+		  ,
+			set(layer[ui_page].visible, false);
+		);
+	</action>
+
+	<!-- ============ model view ============ -->
+
+	<!-- one machine (about 40 x 44 degrees) fills the stage without wide-angle stretching:
+	     56 degrees high on wide stages, 50 degrees wide on tall ones; straight verticals when looking up or down.
+	     MERGE keeps view settings between scenes, so the other parts switch the projection back. -->
+	<action name="model_view" scope="local">
+		if(scene[get(xml.scene)].part == 'models',
+			if(stagewidth / stageheight GE 0.876,
+				set(view, fovtype=VFOV, fov=56, fovmin=30, fovmax=70, architectural=1.0);
+			  ,
+				set(view, fovtype=HFOV, fov=50, fovmin=25, fovmax=65, architectural=1.0);
+			);
+		  ,
+			if(view.architectural == 1.0, set(view.architectural, 0.0); );
+		);
+	</action>
+
+	<!-- ============ photos ============ -->
+
+	<action name="photo_open" scope="local" args="photo">
+		calc(layer[ui_photo_txt].text, translate('photo_' + photo) + '[br]' + translate('photo_note'));
+		set(layer[ui_photo_img].alpha, 0);
+		calc(layer[ui_photo_img].url, '%FIRSTXML%/photos/' + xml.scene + '_' + photo + '.jpg');
+		set(layer[ui_photo].visible, true);
+	</action>
+
+	<action name="photo_close" scope="local">
+		set(layer[ui_photo].visible, false);
+		set(layer[ui_photo_img].url, null);
+	</action>
+
+	<!-- whole photo on screen, never enlarged; 24 px at the sides, room for the caption below -->
+	<action name="photo_fit" scope="local">
+		copy(img, layer[ui_photo_img]);
+		if(img.imagewidth GT 0,
+			calc(k, min(1, min((stagewidth - 48) / img.imagewidth, (stageheight - 140) / img.imageheight)));
+			calc(img.width, img.imagewidth * k);
+			calc(img.height, img.imageheight * k);
+			set(img.alpha, 1);
+		);
 	</action>
 
 	<!-- ============ parts ============ -->
@@ -214,6 +308,7 @@
 		);
 		ui_lang_mark();
 		ui_part_mark();
+		page_update();
 		page_sync();
 	</action>
 
@@ -232,7 +327,8 @@
 	<!-- page title, <html lang> and ?lang= follow the tour language -->
 	<action name="page_sync" type="Javascript"><![CDATA[
 		var lang = krpano.get("language");
-		var title = krpano.get("languages[" + lang + "].tour_title");
+		var solo = krpano.get("solo");
+		var title = krpano.get("languages[" + lang + "]." + (solo ? "scene_" + solo : "tour_title"));
 		if (title) document.title = title;
 		document.documentElement.lang = (lang === "zh") ? "zh-CN" : lang;
 		try {

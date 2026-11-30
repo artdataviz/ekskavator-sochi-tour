@@ -1,0 +1,133 @@
+<krpano>
+
+	<!--
+		Model panoramas: one machine from six sides. Used by tour.xml (part "models") and by solo.xml,
+		which shows one of them: rNN/index.html sets initvars solo=rNN.
+		page   landing page behind the button in the main tour
+		photo  photos/<scene>_<photo>.jpg, caption photo_<photo> in i18n.xml
+	-->
+
+	<scene name="r10" title="" part="models" skipthumb="true" if="!solo OR solo == r10" model="R10" page="https://ekskavator-sochi.ru/r10/" pano_id="177483195910122xzdr" thumburl="panos/177483195910122xzdr/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="144" vlookat="-1" fovtype="VFOV" fov="56" maxpixelzoom="2.0" fovmin="30" fovmax="70" limitview="auto" />
+		<preview url="panos/177483195910122xzdr/preview.jpg" />
+		<image>
+			<cube url="panos/177483195910122xzdr/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" if="!solo" ath="172" atv="15" linkedscene="r13" />
+		<hotspot name="nav2" style="nav_spot" if="!solo" ath="118" atv="15" linkedscene="r32" />
+		<hotspot name="photo1" style="photo_spot" ath="39.879" atv="-0.298" photo="service" />
+		<hotspot name="photo2" style="photo_spot" ath="44.147" atv="-19.731" photo="beacon" />
+		<hotspot name="photo3" style="photo_spot" ath="100.650" atv="-6.748" photo="joysticks" />
+		<hotspot name="photo4" style="photo_spot" ath="134.186" atv="-13.402" photo="aux_lines" />
+		<hotspot name="photo5" style="photo_spot" ath="-82.530" atv="3.204" photo="swing" />
+		<hotspot name="photo6" style="photo_spot" ath="-141.536" atv="-22.096" photo="led" />
+		<hotspot name="photo7" style="photo_spot" ath="-66.179" atv="-4.023" photo="link" />
+		<hotspot name="photo8" style="photo_spot" ath="86.714" atv="-1.264" photo="cyl_guard" />
+		<hotspot name="photo9" style="photo_spot" ath="-35.413" atv="9.940" photo="track" />
+	</scene>
+
+	<scene name="r13" title="" part="models" skipthumb="true" if="!solo OR solo == r13" model="R13" page="https://ekskavator-sochi.ru/r13/" pano_id="1774832850597hb5xg0" thumburl="panos/1774832850597hb5xg0/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="143" vlookat="0" fovtype="VFOV" fov="56" maxpixelzoom="2.0" fovmin="30" fovmax="70" limitview="auto" />
+		<preview url="panos/1774832850597hb5xg0/preview.jpg" />
+		<image>
+			<cube url="panos/1774832850597hb5xg0/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" if="!solo" ath="171" atv="15" linkedscene="r15" />
+		<hotspot name="nav2" style="nav_spot" if="!solo" ath="117" atv="15" linkedscene="r10" />
+		<hotspot name="photo1" style="photo_spot" ath="141.726" atv="10.850" photo="tow" />
+		<hotspot name="photo2" style="photo_spot" ath="145.134" atv="-12.326" photo="front_guard" />
+		<hotspot name="photo3" style="photo_spot" ath="-138.425" atv="-23.584" photo="led" />
+		<hotspot name="photo4" style="photo_spot" ath="93.288" atv="-6.568" photo="lock" />
+		<hotspot name="photo5" style="photo_spot" ath="72.539" atv="-10.181" photo="valve" />
+		<hotspot name="photo6" style="photo_spot" ath="29.494" atv="-0.824" photo="hood" />
+		<hotspot name="photo7" style="photo_spot" ath="-136.060" atv="4.472" photo="swing" />
+		<hotspot name="photo8" style="photo_spot" ath="-90.356" atv="-6.843" photo="seat" />
+		<hotspot name="photo9" style="photo_spot" ath="-15.434" atv="-14.988" photo="boom_lines" />
+		<hotspot name="photo10" style="photo_spot" ath="84.135" atv="-1.254" photo="boom_cyl" />
+	</scene>
+
+	<scene name="r15" title="" part="models" skipthumb="true" if="!solo OR solo == r15" model="R15" page="https://ekskavator-sochi.ru/r15/" pano_id="1774833858225zdcr7h" thumburl="panos/1774833858225zdcr7h/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="143" vlookat="-1" fovtype="VFOV" fov="56" maxpixelzoom="2.0" fovmin="30" fovmax="70" limitview="auto" />
+		<preview url="panos/1774833858225zdcr7h/preview.jpg" />
+		<image>
+			<cube url="panos/1774833858225zdcr7h/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" if="!solo" ath="171" atv="15" linkedscene="r18" />
+		<hotspot name="nav2" style="nav_spot" if="!solo" ath="117" atv="15" linkedscene="r13" />
+		<hotspot name="photo1" style="photo_spot" ath="36.718" atv="8.613" photo="track" />
+		<hotspot name="photo2" style="photo_spot" ath="38.333" atv="-1.222" photo="engine" />
+		<hotspot name="photo3" style="photo_spot" ath="77.906" atv="-17.256" photo="cyl_guard" />
+		<hotspot name="photo4" style="photo_spot" ath="97.343" atv="-8.578" photo="armrests" />
+		<hotspot name="photo5" style="photo_spot" ath="152.217" atv="-7.926" photo="seat" />
+		<hotspot name="photo6" style="photo_spot" ath="-135.582" atv="-16.643" photo="front_guard" />
+		<hotspot name="photo7" style="photo_spot" ath="149.387" atv="-22.666" photo="led" />
+		<hotspot name="photo8" style="photo_spot" ath="-67.377" atv="-10.918" photo="couplers" />
+		<hotspot name="photo9" style="photo_spot" ath="-123.549" atv="-20.991" photo="boom_lines" />
+		<hotspot name="photo10" style="photo_spot" ath="-80.081" atv="4.295" photo="swing" />
+		<hotspot name="photo11" style="photo_spot" ath="-36.764" atv="-1.669" photo="service" />
+	</scene>
+
+	<scene name="r18" title="" part="models" skipthumb="true" if="!solo OR solo == r18" model="R18" page="https://ekskavator-sochi.ru/r18/" pano_id="1774834641375m5q7wm" thumburl="panos/1774834641375m5q7wm/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="139" vlookat="-1" fovtype="VFOV" fov="56" maxpixelzoom="2.0" fovmin="30" fovmax="70" limitview="auto" />
+		<preview url="panos/1774834641375m5q7wm/preview.jpg" />
+		<image>
+			<cube url="panos/1774834641375m5q7wm/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" if="!solo" ath="167" atv="15" linkedscene="r22" />
+		<hotspot name="nav2" style="nav_spot" if="!solo" ath="113" atv="15" linkedscene="r15" />
+		<hotspot name="photo1" style="photo_spot" ath="35.759" atv="-2.796" photo="engine" />
+		<hotspot name="photo2" style="photo_spot" ath="95.367" atv="-10.732" photo="hitch_switch" />
+		<hotspot name="photo3" style="photo_spot" ath="140.450" atv="-16.061" photo="front_guard" />
+		<hotspot name="photo4" style="photo_spot" ath="139.248" atv="11.076" photo="track" />
+		<hotspot name="photo5" style="photo_spot" ath="-137.605" atv="5.068" photo="swing" />
+		<hotspot name="photo6" style="photo_spot" ath="-80.584" atv="-12.474" photo="lcd" />
+		<hotspot name="photo7" style="photo_spot" ath="-59.749" atv="-16.444" photo="aux_lines" />
+		<hotspot name="photo8" style="photo_spot" ath="-31.804" atv="-1.147" photo="service" />
+		<hotspot name="photo9" style="photo_spot" ath="-27.228" atv="-23.092" photo="beacon" />
+	</scene>
+
+	<scene name="r22" title="" part="models" skipthumb="true" if="!solo OR solo == r22" model="R22" page="https://ekskavator-sochi.ru/r22/" pano_id="1774845364699lbp79r" thumburl="panos/1774845364699lbp79r/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="142" vlookat="-2" fovtype="VFOV" fov="56" maxpixelzoom="2.0" fovmin="30" fovmax="70" limitview="auto" />
+		<preview url="panos/1774845364699lbp79r/preview.jpg" />
+		<image>
+			<cube url="panos/1774845364699lbp79r/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" if="!solo" ath="170" atv="15" linkedscene="r32" />
+		<hotspot name="nav2" style="nav_spot" if="!solo" ath="116" atv="15" linkedscene="r18" />
+		<hotspot name="photo1" style="photo_spot" ath="35.946" atv="-2.742" photo="engine" />
+		<hotspot name="photo2" style="photo_spot" ath="84.418" atv="-2.942" photo="pedals" />
+		<hotspot name="photo3" style="photo_spot" ath="63.846" atv="-15.390" photo="valve" />
+		<hotspot name="photo4" style="photo_spot" ath="143.335" atv="-12.782" photo="windshield" />
+		<hotspot name="photo5" style="photo_spot" ath="151.629" atv="-8.774" photo="seat" />
+		<hotspot name="photo6" style="photo_spot" ath="-139.105" atv="-20.326" photo="led" />
+		<hotspot name="photo7" style="photo_spot" ath="-139.125" atv="4.979" photo="swing" />
+		<hotspot name="photo8" style="photo_spot" ath="-99.930" atv="-19.949" photo="beacon" />
+		<hotspot name="photo9" style="photo_spot" ath="-85.492" atv="-9.211" photo="lcd" />
+		<hotspot name="photo10" style="photo_spot" ath="-33.269" atv="8.135" photo="track" />
+	</scene>
+
+	<scene name="r32" title="" part="models" skipthumb="true" if="!solo OR solo == r32" model="R32" page="https://ekskavator-sochi.ru/r32/" pano_id="17748454170833kxl20" thumburl="panos/17748454170833kxl20/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="139" vlookat="-3" fovtype="VFOV" fov="56" maxpixelzoom="2.0" fovmin="30" fovmax="70" limitview="auto" />
+		<preview url="panos/17748454170833kxl20/preview.jpg" />
+		<image>
+			<cube url="panos/17748454170833kxl20/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" if="!solo" ath="167" atv="15" linkedscene="r10" />
+		<hotspot name="nav2" style="nav_spot" if="!solo" ath="113" atv="15" linkedscene="r22" />
+		<hotspot name="photo1" style="photo_spot" ath="34.706" atv="-3.534" photo="engine" />
+		<hotspot name="photo2" style="photo_spot" ath="87.453" atv="-3.338" photo="pedals" />
+		<hotspot name="photo3" style="photo_spot" ath="134.567" atv="-0.521" photo="boom_lines" />
+		<hotspot name="photo4" style="photo_spot" ath="140.432" atv="-11.406" photo="windshield" />
+		<hotspot name="photo5" style="photo_spot" ath="-136.474" atv="5.173" photo="swing" />
+		<hotspot name="photo6" style="photo_spot" ath="-74.867" atv="8.123" photo="blade" />
+		<hotspot name="photo7" style="photo_spot" ath="-64.046" atv="-17.566" photo="valve" />
+		<hotspot name="photo8" style="photo_spot" ath="-36.902" atv="-2.563" photo="service" />
+	</scene>
+
+</krpano>

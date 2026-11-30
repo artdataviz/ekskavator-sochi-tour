@@ -1,0 +1,23 @@
+<krpano version="1.24">
+
+	<!--
+		One model on its own, for the landing: rNN/index.html sets initvars solo=rNN.
+		No logo, part switch, thumbnails or page button; texts as in the main tour.
+	-->
+
+	<krpano showerrors="false" />
+
+	<include url="skin/vtourskin.xml" />
+	<include url="skin/vtourskin_design_flat_light.xml" />
+	<include url="skin/rippa.xml" />
+	<include url="i18n.xml" />
+	<include url="models.xml" />
+
+	<distributor contact_url="" />
+
+	<skin_settings thumbs="false" littleplanetintro="false" />
+
+	<layer name="ui_left" visible="false" />
+	<layer name="ui_right" visible="false" />
+
+</krpano>

@@ -17,12 +17,13 @@
 	<distributor contact_url="tel:+79180028650" />
 
 	<!--
-		The two parts of the tour; the first one is open at start.
+		The three parts of the tour; the first one is open at start.
 		A scene belongs to a part through part="...". Scenes of the other parts carry
 		skipthumb="true"; switching flips it (see part_show in skin/rippa.xml).
 	-->
 	<part name="showroom"   first="showroom3" />
 	<part name="production" first="history" />
+	<part name="models"     first="r10" />
 
 
 	<!-- ============ showroom ============ -->
@@ -278,5 +279,9 @@
 		</image>
 		<hotspot name="nav1" style="nav_spot" ath="117" atv="6" linkedscene="painting" />
 	</scene>
+
+
+	<!-- ============ models ============ -->
+	<include url="models.xml" />
 
 </krpano>
