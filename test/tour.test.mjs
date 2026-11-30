@@ -60,11 +60,15 @@ test('every scene is reachable by hotspots from the start of its part and back',
   }
 });
 
-test('nothing opens a web page, except the contact button, which is off', () => {
+test('nothing opens a web page; the contact button calls the phone', () => {
   assert.doesNotMatch(tour + rippa + i18n, /https?:\/\/|product_spot|open_catalog|catalog/);
   assert.equal((tour + rippa).match(/openurl\(/g)?.length, 1);
   assert.match(rippa, /openurl\(get\(distributor\.contact_url\)/);
-  assert.match(tour, /<distributor contact_url=""/);
+  assert.match(rippa, /openurl\(get\(distributor\.contact_url\), _self\)/);
+  assert.match(tour, /<distributor contact_url="tel:\+79180028650"/);
+  assert.equal(i18n.match(/contact="\+7 918 002-86-50"/g)?.length, 3);
+  assert.match(rippa, /icons\/phone\.svg/);
+  assert.match(read('skin/icons/phone.svg'), /<svg/);
 });
 
 test('the interface is #0f5fc2', () => {
