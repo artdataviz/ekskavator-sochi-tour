@@ -1,0 +1,282 @@
+<krpano version="1.24">
+
+	<!--
+		Rippa factory tour for ekskavator-sochi.ru - krpano 1.24
+		Languages: RU (default), EN, ZH. Open with ?lang=ru|en|zh
+	-->
+
+	<!-- no error popup for visitors; the key below Esc still opens the log -->
+	<krpano showerrors="false" />
+
+	<include url="skin/vtourskin.xml" />
+	<include url="skin/vtourskin_design_flat_light.xml" />
+	<include url="skin/rippa.xml" />
+	<include url="i18n.xml" />
+
+	<!-- Contact button (page, mailto: or tel: link). Empty = the button is hidden. -->
+	<distributor contact_url="" />
+
+	<!--
+		The two parts of the tour; the first one is open at start.
+		A scene belongs to a part through part="...". Scenes of the other parts carry
+		skipthumb="true"; switching flips it (see part_show in skin/rippa.xml).
+	-->
+	<part name="showroom"   first="showroom3" />
+	<part name="production" first="history" />
+
+
+	<!-- ============ showroom ============ -->
+	<scene name="showroom3" title="" part="showroom" pano_id="ZBCOQ6QvR6rGPt8u" thumburl="panos/ZBCOQ6QvR6rGPt8u/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="-125" vlookat="2" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/ZBCOQ6QvR6rGPt8u/preview.jpg" />
+		<image>
+			<cube url="panos/ZBCOQ6QvR6rGPt8u/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,4096" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="-77.557" atv="13.065" linkedscene="showroom2" />
+		<hotspot name="nav2" style="nav_spot" ath="106.994" atv="18.504" linkedscene="showroom4" />
+	</scene>
+
+	<scene name="showroom4" title="" part="showroom" pano_id="r1x9i5mNqQ0LStFq" thumburl="panos/r1x9i5mNqQ0LStFq/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="-95.17" vlookat="5.58" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/r1x9i5mNqQ0LStFq/preview.jpg" />
+		<image>
+			<cube url="panos/r1x9i5mNqQ0LStFq/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,4096" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="-116.234" atv="14.359" linkedscene="showroom5" />
+		<hotspot name="nav2" style="nav_spot" ath="-91.461" atv="18.175" linkedscene="showroom3" />
+	</scene>
+
+	<scene name="showroom5" title="" part="showroom" pano_id="KJP2egIawY57B1nT" thumburl="panos/KJP2egIawY57B1nT/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="268.92" vlookat="-11.17" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/KJP2egIawY57B1nT/preview.jpg" />
+		<image>
+			<cube url="panos/KJP2egIawY57B1nT/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,4096" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="-78.966" atv="10.988" linkedscene="showroom6" />
+		<hotspot name="nav2" style="nav_spot" ath="-47.744" atv="9.786" linkedscene="showroom4" />
+	</scene>
+
+	<scene name="showroom6" title="" part="showroom" pano_id="Zpa67KJcutZUQ9O3" thumburl="panos/Zpa67KJcutZUQ9O3/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="-65.94" vlookat="-2.76" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/Zpa67KJcutZUQ9O3/preview.jpg" />
+		<image>
+			<cube url="panos/Zpa67KJcutZUQ9O3/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,4096" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="-65.195" atv="11.637" linkedscene="showroom7" />
+		<hotspot name="nav2" style="nav_spot" ath="114.528" atv="18.655" linkedscene="showroom5" />
+	</scene>
+
+	<scene name="showroom7" title="" part="showroom" pano_id="S3qVpZaConhQE8e8" thumburl="panos/S3qVpZaConhQE8e8/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="-79.68" vlookat="2.59" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/S3qVpZaConhQE8e8/preview.jpg" />
+		<image>
+			<cube url="panos/S3qVpZaConhQE8e8/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,4096" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="-77.347" atv="18.429" linkedscene="showroom9" />
+		<hotspot name="nav2" style="nav_spot" ath="103.751" atv="15.472" linkedscene="showroom6" />
+	</scene>
+
+	<scene name="showroom8" title="" part="showroom" pano_id="FylQIeEfAEbNSn1K" thumburl="panos/FylQIeEfAEbNSn1K/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="-100" vlookat="2" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/FylQIeEfAEbNSn1K/preview.jpg" />
+		<image>
+			<cube url="panos/FylQIeEfAEbNSn1K/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,3584" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="126" atv="9" linkedscene="showroom9" />
+		<hotspot name="nav2" style="nav_spot" ath="57" atv="3" linkedscene="shipping" />
+	</scene>
+
+	<scene name="showroom9" title="" part="showroom" pano_id="WYasFUXSKGpobPnu" thumburl="panos/WYasFUXSKGpobPnu/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="-447.76" vlookat="2.26" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/WYasFUXSKGpobPnu/preview.jpg" />
+		<image>
+			<cube url="panos/WYasFUXSKGpobPnu/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,4096" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="-102.325" atv="20.005" linkedscene="shipping" />
+		<hotspot name="nav2" style="nav_spot" ath="80.098" atv="11.077" linkedscene="showroom7" />
+		<hotspot name="nav3" style="nav_spot" ath="-97" atv="7" linkedscene="showroom8" />
+	</scene>
+
+	<scene name="shipping" title="" part="showroom" pano_id="TyPFAzzDSC7yaZxu" thumburl="panos/TyPFAzzDSC7yaZxu/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="-433.13" vlookat="5.61" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/TyPFAzzDSC7yaZxu/preview.jpg" />
+		<image>
+			<cube url="panos/TyPFAzzDSC7yaZxu/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,4096" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="113.35" atv="12.954" linkedscene="showroom9" />
+		<hotspot name="nav2" style="nav_spot" ath="-71.448" atv="13.71" linkedscene="sales" />
+		<hotspot name="nav3" style="nav_spot" ath="-80" atv="3" linkedscene="showroom8" />
+	</scene>
+
+	<scene name="sales" title="" part="showroom" pano_id="fNUYPJG7ttbsZmpW" thumburl="panos/fNUYPJG7ttbsZmpW/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="0" vlookat="0" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/fNUYPJG7ttbsZmpW/preview.jpg" />
+		<image>
+			<cube url="panos/fNUYPJG7ttbsZmpW/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,4096" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="-52.7" atv="21.765" linkedscene="shipping" />
+	</scene>
+
+	<scene name="showroom2" title="" part="showroom" pano_id="YycZgYf1fEb8Lkms" thumburl="panos/YycZgYf1fEb8Lkms/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="281.01" vlookat="-3.39" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/YycZgYf1fEb8Lkms/preview.jpg" />
+		<image>
+			<cube url="panos/YycZgYf1fEb8Lkms/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,4096" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="-76.676" atv="18.629" linkedscene="showroom3" />
+	</scene>
+
+
+	<!-- ============ production ============ -->
+	<scene name="history" title="" part="production" skipthumb="true" pano_id="KqgLnjIvYg3tBeLV" thumburl="panos/KqgLnjIvYg3tBeLV/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="100.84" vlookat="5.96" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/KqgLnjIvYg3tBeLV/preview.jpg" />
+		<image>
+			<cube url="panos/KqgLnjIvYg3tBeLV/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,4096" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="-82.437" atv="16.627" linkedscene="large_base" />
+		<hotspot name="nav2" style="nav_spot" ath="100.835" atv="5.963" linkedscene="mini1" />
+	</scene>
+
+	<scene name="mini1" title="" part="production" skipthumb="true" pano_id="VJLI5sm0PycRt0Z8" thumburl="panos/VJLI5sm0PycRt0Z8/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="-244.08" vlookat="3.63" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/VJLI5sm0PycRt0Z8/preview.jpg" />
+		<image>
+			<cube url="panos/VJLI5sm0PycRt0Z8/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,4096" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="126.222" atv="28.281" linkedscene="mini2" />
+		<hotspot name="nav2" style="nav_spot" ath="-81.041" atv="12.039" linkedscene="history" />
+	</scene>
+
+	<scene name="mini2" title="" part="production" skipthumb="true" pano_id="ZG1k5yvmpaCj8EqG" thumburl="panos/ZG1k5yvmpaCj8EqG/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="-268.59" vlookat="-4" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/ZG1k5yvmpaCj8EqG/preview.jpg" />
+		<image>
+			<cube url="panos/ZG1k5yvmpaCj8EqG/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,4096" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="-62.766" atv="26.737" linkedscene="mini1" />
+		<hotspot name="nav2" style="nav_spot" ath="87.357" atv="17.93" linkedscene="mini3" />
+	</scene>
+
+	<scene name="mini3" title="" part="production" skipthumb="true" pano_id="iPXtQ8BFzl5iF95G" thumburl="panos/iPXtQ8BFzl5iF95G/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="231.98" vlookat="-4.09" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/iPXtQ8BFzl5iF95G/preview.jpg" />
+		<image>
+			<cube url="panos/iPXtQ8BFzl5iF95G/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,3584" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="-132.531" atv="12.611" linkedscene="mini4" />
+		<hotspot name="nav2" style="nav_spot" ath="144.531" atv="14.962" linkedscene="mini2" />
+	</scene>
+
+	<scene name="mini4" title="" part="production" skipthumb="true" pano_id="YIWkCUXhJXPaOms9" thumburl="panos/YIWkCUXhJXPaOms9/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="-15.39" vlookat="-3.36" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/YIWkCUXhJXPaOms9/preview.jpg" />
+		<image>
+			<cube url="panos/YIWkCUXhJXPaOms9/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,4096" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="-5.677" atv="13.567" linkedscene="mini_store" />
+		<hotspot name="nav2" style="nav_spot" ath="176.743" atv="22.737" linkedscene="mini3" />
+	</scene>
+
+	<scene name="mini_store" title="" part="production" skipthumb="true" pano_id="uVOSoTdSNWByM5aN" thumburl="panos/uVOSoTdSNWByM5aN/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="-11" vlookat="0.52" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/uVOSoTdSNWByM5aN/preview.jpg" />
+		<image>
+			<cube url="panos/uVOSoTdSNWByM5aN/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,4096" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="-109.79" atv="13.645" linkedscene="mini4" />
+		<hotspot name="nav2" style="nav_spot" ath="-9.127" atv="16.305" linkedscene="warehouse" />
+	</scene>
+
+	<scene name="warehouse" title="" part="production" skipthumb="true" pano_id="nqOW7sw8JMsfzo49" thumburl="panos/nqOW7sw8JMsfzo49/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="-185.74" vlookat="-2.82" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/nqOW7sw8JMsfzo49/preview.jpg" />
+		<image>
+			<cube url="panos/nqOW7sw8JMsfzo49/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,4096" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="-177.038" atv="9.059" linkedscene="assembly" />
+		<hotspot name="nav2" style="nav_spot" ath="4.217" atv="14.932" linkedscene="mini_store" />
+	</scene>
+
+	<scene name="assembly" title="" part="production" skipthumb="true" pano_id="ZfNKkoBvOYK8nx3v" thumburl="panos/ZfNKkoBvOYK8nx3v/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="-235.28" vlookat="1.98" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/ZfNKkoBvOYK8nx3v/preview.jpg" />
+		<image>
+			<cube url="panos/ZfNKkoBvOYK8nx3v/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,4096" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="-123.4" atv="25.439" linkedscene="warehouse" />
+	</scene>
+
+	<scene name="large_base" title="" part="production" skipthumb="true" pano_id="ieoCoAaxY9319wgB" thumburl="panos/ieoCoAaxY9319wgB/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="-245.88" vlookat="-2.19" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/ieoCoAaxY9319wgB/preview.jpg" />
+		<image>
+			<cube url="panos/ieoCoAaxY9319wgB/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,4096" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="91.091" atv="12.938" linkedscene="forging" />
+		<hotspot name="nav2" style="nav_spot" ath="120.992" atv="6.377" linkedscene="history" />
+	</scene>
+
+	<scene name="forging" title="" part="production" skipthumb="true" pano_id="ZbuSgjn8RDYnBQxK" thumburl="panos/ZbuSgjn8RDYnBQxK/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="-124.99" vlookat="1.73" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/ZbuSgjn8RDYnBQxK/preview.jpg" />
+		<image>
+			<cube url="panos/ZbuSgjn8RDYnBQxK/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,3584" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="51.54" atv="12.027" linkedscene="large_base" />
+		<hotspot name="nav2" style="nav_spot" ath="-128.054" atv="16.367" linkedscene="painting" />
+	</scene>
+
+	<scene name="painting" title="" part="production" skipthumb="true" pano_id="QZjSiQUlwvVSbZT8" thumburl="panos/QZjSiQUlwvVSbZT8/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="0" vlookat="0" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/QZjSiQUlwvVSbZT8/preview.jpg" />
+		<image>
+			<cube url="panos/QZjSiQUlwvVSbZT8/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,4096" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="-14.283" atv="15.778" linkedscene="large_store" />
+		<hotspot name="nav2" style="nav_spot" ath="169.233" atv="13.539" linkedscene="welding" />
+	</scene>
+
+	<scene name="large_store" title="" part="production" skipthumb="true" pano_id="uAgh9dHBR2JpGW0r" thumburl="panos/uAgh9dHBR2JpGW0r/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="-213.17" vlookat="3.82" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/uAgh9dHBR2JpGW0r/preview.jpg" />
+		<image>
+			<cube url="panos/uAgh9dHBR2JpGW0r/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,4096" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="152.589" atv="13.03" linkedscene="painting" />
+		<hotspot name="nav2" style="nav_spot" ath="-25.188" atv="17.116" linkedscene="large_base" />
+	</scene>
+
+	<scene name="welding" title="" part="production" skipthumb="true" pano_id="TKEiBBpJzgwLoItU" thumburl="panos/TKEiBBpJzgwLoItU/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="0" vlookat="0" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/TKEiBBpJzgwLoItU/preview.jpg" />
+		<image>
+			<cube url="panos/TKEiBBpJzgwLoItU/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,4096" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="117" atv="6" linkedscene="painting" />
+	</scene>
+
+</krpano>

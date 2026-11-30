@@ -1,0 +1,105 @@
+<krpano>
+
+	<!--
+		Translation tables (krpano 1.24 <languages> + translate()).
+		One table per language. Keys:
+		  tour_title, contact, part_<name>   - interface texts
+		  scene_<scene name>                - scene titles (thumbnails, title bar, hotspot labels)
+		A missing key falls back to defaultlanguage (en).
+	-->
+	<krpano defaultlanguage="en" />
+
+	<languages name="ru" displayname="RU"
+		tour_title="Завод Rippa — виртуальный тур"
+		contact="Связаться"
+		part_showroom="Выставочный зал"
+		part_production="Производство"
+
+		scene_assembly="Цех интеллектуальной сборки"
+		scene_showroom2="Выставочный зал 2 · погрузчики"
+		scene_showroom3="Выставочный зал 3 · мини-экскаваторы серии R"
+		scene_showroom4="Выставочный зал 4 · гусеничные думперы"
+		scene_showroom5="Выставочный зал 5 · мини-экскаваторы"
+		scene_showroom6="Выставочный зал 6 · серия R319"
+		scene_showroom7="Выставочный зал 7 · мини-экскаваторы серии NDI"
+		scene_showroom8="Выставочный зал 8 · R330, R340, NDI355"
+		scene_showroom9="Выставочный зал 9 · мини-экскаватор L330"
+		scene_shipping="Зона отгрузки"
+		scene_sales="Отдел продаж"
+		scene_history="История Rippa"
+		scene_mini1="Цех мини-экскаваторов 1"
+		scene_mini2="Цех мини-экскаваторов 2"
+		scene_mini3="Цех мини-экскаваторов 3"
+		scene_mini4="Цех мини-экскаваторов 4"
+		scene_mini_store="Склад мини-экскаваторов"
+		scene_warehouse="Складской цех"
+		scene_large_base="Производство крупных экскаваторов"
+		scene_forging="Кузнечный цех"
+		scene_painting="Окрасочный цех"
+		scene_large_store="Склад крупных экскаваторов"
+		scene_welding="Сварочный цех"
+		/>
+
+	<languages name="en" displayname="EN"
+		tour_title="Rippa Factory — Virtual Tour"
+		contact="Contact"
+		part_showroom="Showroom"
+		part_production="Production"
+
+		scene_assembly="Smart Assembly Workshop"
+		scene_showroom2="Showroom 2 · Forklifts"
+		scene_showroom3="Showroom 3 · R Series Mini Excavators"
+		scene_showroom4="Showroom 4 · Crawler Dumpers"
+		scene_showroom5="Showroom 5 · Mini Excavators"
+		scene_showroom6="Showroom 6 · R319 Series"
+		scene_showroom7="Showroom 7 · NDI Series Mini Excavators"
+		scene_showroom8="Showroom 8 · R330, R340, NDI355"
+		scene_showroom9="Showroom 9 · L330 Mini Excavator"
+		scene_shipping="Shipping Area"
+		scene_sales="Sales Office"
+		scene_history="Rippa History"
+		scene_mini1="Mini Excavator Workshop 1"
+		scene_mini2="Mini Excavator Workshop 2"
+		scene_mini3="Mini Excavator Workshop 3"
+		scene_mini4="Mini Excavator Workshop 4"
+		scene_mini_store="Mini Excavator Warehouse"
+		scene_warehouse="Warehouse"
+		scene_large_base="Large Excavator Production"
+		scene_forging="Forging Workshop"
+		scene_painting="Painting Workshop"
+		scene_large_store="Large Excavator Warehouse"
+		scene_welding="Welding Workshop"
+		/>
+
+	<languages name="zh" displayname="中文"
+		tour_title="立派工厂 · 全景参观"
+		contact="联系我们"
+		part_showroom="展厅"
+		part_production="生产区"
+
+		scene_assembly="智能装配车间"
+		scene_showroom2="展厅2 · 叉车"
+		scene_showroom3="展厅3 · R系列小型挖掘机"
+		scene_showroom4="展厅4 · 履带运输车"
+		scene_showroom5="展厅5 · 小型挖掘机"
+		scene_showroom6="展厅6 · R319系列"
+		scene_showroom7="展厅7 · NDI系列小型挖掘机"
+		scene_showroom8="展厅8 · R330 / R340 / NDI355"
+		scene_showroom9="展厅9 · L330小型挖掘机"
+		scene_shipping="发货区"
+		scene_sales="销售部"
+		scene_history="立派发展历程"
+		scene_mini1="小挖生产车间1"
+		scene_mini2="小挖生产车间2"
+		scene_mini3="小挖生产车间3"
+		scene_mini4="小挖生产车间4"
+		scene_mini_store="小挖仓库"
+		scene_warehouse="仓储车间"
+		scene_large_base="大挖生产基地"
+		scene_forging="锻造车间"
+		scene_painting="喷涂车间"
+		scene_large_store="大挖仓储车间"
+		scene_welding="焊接车间"
+		/>
+
+</krpano>

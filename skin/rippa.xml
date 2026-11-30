@@ -1,0 +1,245 @@
+<krpano>
+
+	<!--
+		Rippa tour layer on top of the krpano 1.24 vtourskin (flat light design).
+		- languages: set_lang(ru|en|zh), tables in ../i18n.xml
+		- skin buttons: Material Symbols Rounded sprite (vtourskin_material.png)
+		- nav_spot: scene link with an always-visible label
+		- top-left: logo + part switch; top-right: contact (hidden while its url is empty) + language switch
+		Parts and the contact url live in ../tour.xml (<part>, <distributor>).
+	-->
+
+
+	<!-- skin design: flat light + Material icons -->
+	<skin_settings design_skin_images="vtourskin_material.png"
+	               design_bgcolor="0x0F5FC2"
+	               design_bgalpha="0.9"
+	               title="true"
+	               thumbs_loop="true"
+	               thumbs_width="120" thumbs_height="80" thumbs_padding="10" thumbs_crop="0|85|512|341"
+	               tooltips_thumbs="true"
+	               tooltips_hotspots="false"
+	               littleplanetintro="true"
+	               gyro="true"
+	               webvr="true"
+	               design_text_css="color:#FFFFFF; font-family:Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; font-weight:lighter;"
+	               />
+
+	<autorotate enabled="true" waittime="6.0" accel="1.0" speed="3.0" horizon="0.0" tofov="off" />
+
+
+	<!-- ============ hotspots ============ -->
+
+	<!-- navigation: blue disc with an arrow, label = target scene title -->
+	<style name="nav_spot" url="hs_nav.svg" scale="0.42" edge="center" distorted="false" zorder="2"
+	       linkedscene="" linkedscene_lookat="" linkedscene_hoffset="0" use3dtransition="false"
+	       onover="tween(scale,0.48,0.15);"
+	       onout="tween(scale,0.42,0.15);"
+	       onclick="skin_hotspotstyle_click();"
+	       onloaded="spot_label_add();"
+	       />
+
+	<style name="spot_label" type="text" edge="top" oy="32" distorted="false" enabled="false" zorder="1"
+	       bgcolor="0x0F5FC2" bgalpha="0.9" bgroundedge="4" padding="3 8"
+	       css="color:#FFFFFF; font-family:Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size:13px; text-align:center;"
+	       />
+
+	<action name="spot_label_add" scope="local">
+		addhotspot(auto, lbl);
+		lbl.loadstyle(spot_label);
+		copy(lbl.ath, caller.ath);
+		copy(lbl.atv, caller.atv);
+		copy(lbl.labelof, caller.name);
+		spot_label_text(get(lbl.name));
+	</action>
+
+	<action name="spot_label_text" scope="local" args="lblname">
+		copy(src, hotspot[get(lblname)].labelof);
+		copy(hotspot[get(lblname)].text, scene[get(hotspot[get(src)].linkedscene)].title);
+	</action>
+
+	<!-- ============ interface ============ -->
+
+	<style name="ui_pill" type="container" bgcolor="0x0F5FC2" bgalpha="0.9" bgroundedge="18" bgshadow="0 4 10 0x000000 0.3" />
+	<style name="ui_text" type="text" bg="false" enabled="false"
+	       css="color:#FFFFFF; font-family:Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size:14px;" />
+	<!-- switch buttons (languages, parts): ui_switch_btn once at creation; on/off only swap colours
+	     (re-loading a style with type="text" would reset the button text) -->
+	<style name="ui_switch_btn" type="text" bg="true" bgcolor="0xFFFFFF" bgroundedge="14" padding="5 9" textalign="center" cursor="pointer" />
+	<style name="ui_switch_off" bgalpha="0.0"
+	       css="color:#FFFFFF; font-family:Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size:13px; font-weight:bold;" />
+	<style name="ui_switch_on"  bgalpha="1.0"
+	       css="color:#0F5FC2; font-family:Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size:13px; font-weight:bold;" />
+
+	<!-- top-left: logo, part switch -->
+	<layer name="ui_left" keep="true" type="container" align="lefttop" x="12" y="12" zorder="5"
+	       flowchildren="v" childflowspacing="10">
+
+		<layer name="ui_logo" type="container" width="108" height="52" enabled="false"
+		       bgcolor="0xFFFFFF" bgalpha="0.92" bgroundedge="10" bgshadow="0 4 10 0x000000 0.3">
+			<layer name="ui_logo_img" url="logo.png" align="center" width="96" height="prop" enabled="false" />
+		</layer>
+
+		<layer name="ui_part" style="ui_pill" flowchildren="h" childmargin="4" childflowspacing="2"
+		       onloaded="forall(part, p,
+		                    addlayer(auto, item);
+		                    item.parent = name;
+		                    item.keep = true;
+		                    item.loadstyle(ui_switch_btn);
+		                    item.loadstyle(ui_switch_off);
+		                    item.partcode = p.name;
+		                    item.onclick = 'part_open(' + p.name + ');';
+		                  );
+		                  ui_part_mark();"
+		       />
+	</layer>
+
+	<!-- top-right: contact, language switch -->
+	<layer name="ui_right" keep="true" type="container" align="righttop" x="12" y="12" zorder="5"
+	       flowchildren="h" childflowspacing="8">
+
+		<layer name="ui_contact" style="ui_pill" visible="false" flowchildren="h" childmargin="8 14 8 12" childflowspacing="6" cursor="pointer"
+		       onover="tween(bgalpha,1.0,0.1);" onout="tween(bgalpha,0.9,0.1);"
+		       onclick="openurl(get(distributor.contact_url), _blank);">
+			<layer url="icons/mail.svg" width="20" height="20" enabled="false" />
+			<layer name="ui_contact_txt" style="ui_text" template="{{translate(contact)}}" />
+		</layer>
+
+		<layer name="ui_lang" style="ui_pill" flowchildren="h" childmargin="4" childflowspacing="2"
+		       onloaded="forall(languages, l,
+		                    addlayer(auto, item);
+		                    item.parent = name;
+		                    item.keep = true;
+		                    item.loadstyle(ui_switch_btn);
+		                    item.loadstyle(ui_switch_off);
+		                    item.text = l.displayname;
+		                    item.langcode = l.name;
+		                    item.onclick = 'set_lang(' + l.name + ');';
+		                  );
+		                  ui_lang_mark();"
+		       />
+	</layer>
+
+	<events name="rippa_events" keep="true"
+	        onnewscene="part_follow();"
+	        onresize="ui_onresize();"
+	        />
+
+	<!-- phones: icon-only contact button -->
+	<action name="ui_onresize">
+		set(layer[ui_contact_txt].visible, calc(stagewidth GE 560));
+	</action>
+
+	<!-- ============ parts ============ -->
+
+	<!-- button: open the first scene of a part -->
+	<action name="part_open" scope="local" args="code">
+		if(code != global.tourpart,
+			part_show(get(code));
+			skin_loadscene(get(global.part[get(code)].first), get(skin_settings.loadscene_blend));
+		);
+	</action>
+
+	<!-- a scene opened any other way (?startscene=, hotspot) brings its part along -->
+	<action name="part_follow" scope="local">
+		copy(code, scene[get(xml.scene)].part);
+		if(code AND code != global.tourpart,
+			part_show(get(code));
+			skin_update_scene_infos();
+			skin_updatethumbsview(false);
+		);
+	</action>
+
+	<!-- show only the thumbnails of this part; prev/next follow the thumbnail list -->
+	<action name="part_show" scope="local" args="code">
+		set(global.tourpart, get(code));
+		for(set(i,0), i LT scene.count, inc(i),
+			set(scene[get(i)].skipthumb, calc(scene[get(i)].part != code));
+		);
+		set(layer[skin_thumbborder], parent=null, visible=false);
+		calc(i, layer.count - 1);
+		loop(i GE 0,
+			if(indexof(layer[get(i)].name, 'skin_thumb_') == 0, removelayer(get(i), true); );
+			dec(i);
+		);
+		delete(global.thumbarray);
+		skin_addthumbs();
+		ui_part_mark();
+	</action>
+
+	<action name="ui_part_mark" scope="local">
+		for(set(i,0), i LT layer.count, inc(i),
+			if(layer[get(i)].partcode,
+				if(layer[get(i)].partcode == global.tourpart,
+					layer[get(i)].loadstyle(ui_switch_on);
+				  ,
+					layer[get(i)].loadstyle(ui_switch_off);
+				);
+				calc(layer[get(i)].text, translate('part_' + layer[get(i)].partcode));
+			);
+		);
+	</action>
+
+
+	<!-- ============ languages ============ -->
+
+	<action name="rippa_startup" autorun="onstart">
+		set(layer[ui_contact].visible, calc(distributor.contact_url ? true : false));
+		set_lang(get(startlang));
+		<!-- old link to a removed scene: open the first part instead of a black screen -->
+		if(xml.scene === null OR !scene[get(xml.scene)], skin_loadscene(get(part[0].first)); );
+	</action>
+
+	<action name="set_lang" scope="local" args="code">
+		if(code == 'cn' OR code == 'ch', set(code, 'zh'); );
+		if(!languages[get(code)], set(code, 'ru'); );
+		set(global.language, get(code));
+		for(set(i,0), i LT scene.count, inc(i),
+			calc(scene[get(i)].title, translate('scene_' + scene[get(i)].name));
+		);
+		lang_refresh();
+	</action>
+
+	<action name="lang_refresh" scope="local">
+		skin_update_scene_infos();
+		<!-- thumbnail tooltips -->
+		for(set(i,0), i LT layer.count, inc(i),
+			if(layer[get(i)].linkedscene AND indexof(layer[get(i)].name, 'skin_thumb_') == 0,
+				copy(layer[get(i)].tooltip, scene[get(layer[get(i)].linkedscene)].title);
+			);
+		);
+		<!-- hotspot labels -->
+		for(set(i,0), i LT hotspot.count, inc(i),
+			if(hotspot[get(i)].labelof, spot_label_text(get(hotspot[get(i)].name)); );
+		);
+		ui_lang_mark();
+		ui_part_mark();
+		page_sync();
+	</action>
+
+	<action name="ui_lang_mark" scope="local">
+		for(set(i,0), i LT layer.count, inc(i),
+			if(layer[get(i)].langcode,
+				if(layer[get(i)].langcode == global.language,
+					layer[get(i)].loadstyle(ui_switch_on);
+				  ,
+					layer[get(i)].loadstyle(ui_switch_off);
+				);
+			);
+		);
+	</action>
+
+	<!-- page title, <html lang> and ?lang= follow the tour language -->
+	<action name="page_sync" type="Javascript"><![CDATA[
+		var lang = krpano.get("language");
+		var title = krpano.get("languages[" + lang + "].tour_title");
+		if (title) document.title = title;
+		document.documentElement.lang = (lang === "zh") ? "zh-CN" : lang;
+		try {
+			var u = new URL(window.location.href);
+			u.searchParams.set("lang", lang);
+			window.history.replaceState(window.history.state, "", u.toString());
+		} catch (e) {}
+	]]></action>
+
+</krpano>
