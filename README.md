@@ -11,7 +11,7 @@ URL parameters: `lang=ru|en|zh` (default `ru`), `startscene=<scene name>`.
 
 | What | Where |
 |---|---|
-| Contact button (hidden while empty) | `tour.xml`, `<distributor contact_url="">` |
+| Contact button (hidden while empty) | `tour.xml`, `<distributor contact_url="">`; its text is `contact` in `i18n.xml` |
 | Parts and their first scenes | `tour.xml`, `<part>`; each scene has `part="..."` |
 | Texts and scene titles | `i18n.xml` |
 | Colours, part switch, hotspot style | `skin/rippa.xml`, `skin/hs_nav.svg` |

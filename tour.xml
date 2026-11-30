@@ -14,7 +14,7 @@
 	<include url="i18n.xml" />
 
 	<!-- Contact button (page, mailto: or tel: link). Empty = the button is hidden. -->
-	<distributor contact_url="" />
+	<distributor contact_url="tel:+79180028650" />
 
 	<!--
 		The two parts of the tour; the first one is open at start.
