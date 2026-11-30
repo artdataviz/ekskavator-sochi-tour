@@ -5,6 +5,7 @@
 		One table per language. Keys:
 		  tour_title, contact, part_<name>   - interface texts
 		  scene_<scene name>                - scene titles (thumbnails, title bar, hotspot labels)
+		  photo_<photo name>                - photo captions (hotspot labels, popup)
 		A missing key falls back to defaultlanguage (en).
 	-->
 	<krpano defaultlanguage="en" />
@@ -38,6 +39,12 @@
 		scene_painting="Окрасочный цех"
 		scene_large_store="Склад крупных экскаваторов"
 		scene_welding="Сварочный цех"
+		scene_r06="Мини-экскаватор R06 ECO"
+
+		photo_r06_maintenance="Обслуживание"
+		photo_r06_lights="Подсветка и логотип"
+		photo_r06_seat="Сиденье с ремнём безопасности"
+		photo_r06_swing="Поворот стрелы"
 		/>
 
 	<languages name="en" displayname="EN"
@@ -69,6 +76,12 @@
 		scene_painting="Painting Workshop"
 		scene_large_store="Large Excavator Warehouse"
 		scene_welding="Welding Workshop"
+		scene_r06="R06 ECO Mini Excavator"
+
+		photo_r06_maintenance="Maintenance"
+		photo_r06_lights="Integrated Lights and Logo"
+		photo_r06_seat="Safety Seat"
+		photo_r06_swing="Swing Function"
 		/>
 
 	<languages name="zh" displayname="中文"
@@ -100,6 +113,12 @@
 		scene_painting="喷涂车间"
 		scene_large_store="大挖仓储车间"
 		scene_welding="焊接车间"
+		scene_r06="R06 ECO小型挖掘机"
+
+		photo_r06_maintenance="维护保养"
+		photo_r06_lights="集成灯光与标志"
+		photo_r06_seat="安全座椅"
+		photo_r06_swing="动臂侧摆功能"
 		/>
 
 </krpano>

@@ -14,7 +14,11 @@ const i18n = strip(read('i18n.xml'));
 const scenes = [...tour.matchAll(/<scene ([^>]*)>([\s\S]*?)<\/scene>/g)].map(([, head, body]) => ({
   ...attrs(head),
   body,
-  links: [...body.matchAll(/<hotspot ([^>]*?)\/>/g)].map(([, h]) => attrs(h)),
+  hotspots: [...body.matchAll(/<hotspot ([^>]*?)\/>/g)].map(([, h]) => attrs(h)),
+})).map((s) => ({
+  ...s,
+  links: s.hotspots.filter((h) => h.style === 'nav_spot'),
+  photos: s.hotspots.filter((h) => h.style === 'photo_spot'),
 }));
 const byName = Object.fromEntries(scenes.map((s) => [s.name, s]));
 const names = (part) => scenes.filter((s) => s.part === part).map((s) => s.name);
@@ -22,13 +26,13 @@ const names = (part) => scenes.filter((s) => s.part === part).map((s) => s.name)
 test('the two parts hold the agreed scenes, in order, showroom 3 first', () => {
   assert.deepEqual(names('showroom'), [
     'showroom3', 'showroom4', 'showroom5', 'showroom6', 'showroom7', 'showroom8', 'showroom9',
-    'shipping', 'sales', 'showroom2',
+    'shipping', 'sales', 'showroom2', 'r06',
   ]);
   assert.deepEqual(names('production'), [
     'history', 'mini1', 'mini2', 'mini3', 'mini4', 'mini_store', 'warehouse', 'assembly',
     'large_base', 'forging', 'painting', 'large_store', 'welding',
   ]);
-  assert.equal(scenes.length, 23);
+  assert.equal(scenes.length, 24);
   assert.equal(scenes[0].name, 'showroom3');
 });
 
@@ -38,13 +42,24 @@ test('each part names its first scene, and only the first part has thumbnails at
   for (const s of scenes) assert.equal(s.skipthumb === 'true', s.part === 'production', s.name);
 });
 
-test('hotspots lead only to scenes of the same part', () => {
+test('hotspots are links inside the part or photos', () => {
   for (const s of scenes) {
-    for (const h of s.links) {
-      assert.equal(h.style, 'nav_spot', `${s.name}/${h.name}`);
-      assert.equal(byName[h.linkedscene]?.part, s.part, `${s.name} -> ${h.linkedscene}`);
-    }
-    assert.equal(new Set(s.links.map((h) => h.name)).size, s.links.length, `${s.name}: duplicate hotspot name`);
+    assert.equal(s.links.length + s.photos.length, s.hotspots.length, `${s.name}: hotspot of another kind`);
+    for (const h of s.links) assert.equal(byName[h.linkedscene]?.part, s.part, `${s.name} -> ${h.linkedscene}`);
+    assert.equal(new Set(s.hotspots.map((h) => h.name)).size, s.hotspots.length, `${s.name}: duplicate hotspot name`);
+  }
+});
+
+test('R06 shows its four photos, and every photo file is used', () => {
+  assert.deepEqual(byName.r06.photos.map((h) => h.photo), ['r06_maintenance', 'r06_lights', 'r06_seat', 'r06_swing']);
+  const used = scenes.flatMap((s) => s.photos.map((h) => `${h.photo}.jpg`));
+  assert.deepEqual(readdirSync('photos').filter((f) => !f.startsWith('.')).sort(), used.sort());
+});
+
+test('photo files carry no metadata', () => {
+  for (const f of readdirSync('photos').filter((f) => f.endsWith('.jpg'))) {
+    const head = readFileSync(`photos/${f}`).subarray(0, 4096).toString('latin1');
+    assert.doesNotMatch(head, /Exif|ns\.adobe\.com|Photoshop/, f);
   }
 });
 
@@ -68,15 +83,16 @@ test('nothing opens a web page, except the contact button, which is off', () => 
 });
 
 test('the interface is #0f5fc2', () => {
-  const all = tour + rippa + read('skin/hs_nav.svg');
+  const all = tour + rippa + read('skin/hs_nav.svg') + read('skin/hs_photo.svg');
   assert.doesNotMatch(all, /2D3E50|182D83/i);
   assert.match(rippa, /design_bgcolor="0x0F5FC2"/);
   assert.match(rippa, /design_bgalpha="0\.9"/);
-  assert.match(read('skin/hs_nav.svg'), /#0F5FC2/);
+  for (const f of ['skin/hs_nav.svg', 'skin/hs_photo.svg']) assert.match(read(f), /#0F5FC2/, f);
 });
 
 test('every text exists in all three languages, with no leftovers', () => {
-  const want = ['tour_title', 'contact', 'part_showroom', 'part_production', ...scenes.map((s) => `scene_${s.name}`)].sort();
+  const want = ['tour_title', 'contact', 'part_showroom', 'part_production', ...scenes.map((s) => `scene_${s.name}`),
+    ...scenes.flatMap((s) => s.photos.map((h) => `photo_${h.photo}`))].sort();
   const tables = [...i18n.matchAll(/<languages ([\s\S]*?)\/>/g)].map(([, t]) => attrs(t));
   assert.deepEqual(tables.map((t) => t.name), ['ru', 'en', 'zh']);
   for (const { name, displayname, ...keys } of tables) assert.deepEqual(Object.keys(keys).sort(), want, name);

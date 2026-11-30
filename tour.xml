@@ -35,6 +35,7 @@
 		</image>
 		<hotspot name="nav1" style="nav_spot" ath="-77.557" atv="13.065" linkedscene="showroom2" />
 		<hotspot name="nav2" style="nav_spot" ath="106.994" atv="18.504" linkedscene="showroom4" />
+		<hotspot name="nav3" style="nav_spot" ath="-108" atv="18" linkedscene="r06" />
 	</scene>
 
 	<scene name="showroom4" title="" part="showroom" pano_id="r1x9i5mNqQ0LStFq" thumburl="panos/r1x9i5mNqQ0LStFq/thumb.jpg">
@@ -134,6 +135,21 @@
 			<cube url="panos/YycZgYf1fEb8Lkms/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,4096" />
 		</image>
 		<hotspot name="nav1" style="nav_spot" ath="-76.676" atv="18.629" linkedscene="showroom3" />
+	</scene>
+
+	<!-- one R06 ECO from six sides, not a place in the showroom -->
+	<scene name="r06" title="" part="showroom" pano_id="17749155531065jz1r4" thumburl="panos/17749155531065jz1r4/thumb.jpg">
+		<control bouncinglimits="calc:image.cube ? true : false" />
+		<view hlookat="141" vlookat="2" fovtype="MFOV" fov="95" maxpixelzoom="2.0" fovmin="70" fovmax="120" limitview="auto" />
+		<preview url="panos/17749155531065jz1r4/preview.jpg" />
+		<image>
+			<cube url="panos/17749155531065jz1r4/mres_%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792" />
+		</image>
+		<hotspot name="nav1" style="nav_spot" ath="141" atv="24" linkedscene="showroom3" />
+		<hotspot name="photo1" style="photo_spot" ath="33.307" atv="-2.551" photo="r06_maintenance" />
+		<hotspot name="photo2" style="photo_spot" ath="99.987" atv="0.307" photo="r06_lights" />
+		<hotspot name="photo3" style="photo_spot" ath="153.242" atv="-12.282" photo="r06_seat" />
+		<hotspot name="photo4" style="photo_spot" ath="-135.636" atv="2.96" photo="r06_swing" />
 	</scene>
 
 
